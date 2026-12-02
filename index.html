@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le calendrier de l’Avent de Malice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg1:#fde9e3;--bg2:#f6c9c9;--ink:#4a0f22;--muted:#86404f;--gold:#f4c46a;--door1:#b02446;--door2:#6e1029;--paper:#fff6e8;--paper-ink:#3a1020;--tag-sweet:#d6457a;--tag-fun:#c98a10;--tag-hot:#c4201f;--tag-gift:#2f8a5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b0a1c;--bg2:#12040d;--ink:#fff1e2;--muted:#e3b9b4}}
+:root[data-theme="dark"]{--bg1:#2b0a1c;--bg2:#12040d;--ink:#fff1e2;--muted:#e3b9b4}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg2);background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:28px 14px 48px;position:relative;z-index:1}
+header{text-align:center;margin-bottom:26px}
+.kicker{font-family:"Caveat",cursive,sans-serif;font-size:1.5rem;color:var(--muted);margin:0}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(2.6rem,12vw,4.6rem);line-height:1;margin:.1em 0 .25em;letter-spacing:-.02em}
+.sub{max-width:34ch;margin:0 auto;color:var(--muted);line-height:1.5}
+.count{margin:14px 0 0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(74px,19vw,128px);grid-auto-flow:dense;gap:10px}
+.d{position:relative;border:0;border-radius:14px;color:var(--gold);cursor:pointer;font-family:"Playfair Display",Georgia,serif;font-weight:900;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:0;
+background:linear-gradient(135deg,var(--door1),var(--door2));box-shadow:inset 0 0 0 2px rgba(244,196,106,.55),0 6px 14px rgba(60,0,20,.35);transition:transform .15s}
+.d:hover{transform:translateY(-2px) rotate(-.6deg)}
+.d:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.d::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:rgba(244,196,106,.5)}
+.d.w::before,.d.b::before{display:block}
+.d .num{position:relative;font-size:clamp(1.4rem,6vw,2.3rem);background:var(--door2);padding:0 8px;border-radius:8px;line-height:1.3}
+.d.b .num{font-size:clamp(2.4rem,12vw,4.4rem)}
+.d .ic{position:relative;font-size:1.2rem}
+.d.lock{filter:saturate(.55) brightness(.8)}
+.d.open{background:linear-gradient(135deg,#3a1226,#26091a);box-shadow:inset 0 0 0 2px rgba(244,196,106,.3)}
+.d.open::before{background:rgba(244,196,106,.18)}
+.d.open .num{background:transparent;font-size:clamp(1.8rem,8vw,2.8rem)}
+.d.today:not(.open){animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 2px var(--gold),0 0 22px 4px rgba(244,196,106,.7)}}
+.d.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,2,8,.78);backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.ticket{position:relative;width:min(380px,100%);background:var(--paper);color:var(--paper-ink);text-align:center;padding:26px 24px 22px;
+-webkit-mask:radial-gradient(circle 13px at 0 58%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 58%,#0000 97%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 13px at 0 58%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 58%,#0000 97%,#000) right/51% 100% no-repeat;
+animation:tear .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes tear{from{transform:translateY(-60px) rotate(-8deg) scale(.7);opacity:0}}
+.ticket .no{font-size:.85rem;letter-spacing:.04em;color:#7d4a55;margin:0}
+.ticket .emo{font-size:3.2rem;margin:6px 0}
+.tag{display:inline-block;color:#fff;border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:700}
+.ticket h2{font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;margin:.4em 0 .3em;line-height:1.15}
+.ticket .cut{border-top:3px dashed #c9a98c;margin:16px -24px}
+.ticket p.txt{font-family:"Caveat",cursive,sans-serif;font-size:1.55rem;line-height:1.25;margin:0 0 16px}
+.ticket button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 22px;background:var(--door1);color:#fff;cursor:pointer}
+.ticket button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;z-index:30;background:#26091a;color:var(--gold);padding:12px 18px;border-radius:99px;max-width:90vw;text-align:center;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;margin-top:30px;color:var(--muted);font-family:"Caveat",cursive,sans-serif;font-size:1.4rem}
+.fx{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.snow{position:fixed;top:-20px;z-index:0;color:var(--gold);opacity:.55;pointer-events:none;animation:fall linear infinite}
+@media (prefers-reduced-motion:reduce){.snow,.d.today{animation:none}.snow{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Le calendrier de l’Avent de</p>
+<h1>Malice</h1>
+<p class="sub">Une case par jour, un ticket par case. Pas le droit de tricher, je vois tout. 😉</p>
+<p class="count" id="count"></p>
+</header>
+<div class="grid" id="grid"></div>
+<footer>Fait avec amour, rien que pour toi ❤️</footer>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Ton ticket"><div class="ticket" id="tk"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var T=[
+["☕","sweet","Petit-déj au lit","Croissants, chocolat chaud, jus d’orange : service à mes frais. Ta seule mission : rester sous la couette."],
+["💆","sweet","Massage 20 minutes","Dos, chatte ou pieds, tu choisis. Rallonge possible si tu es gentille."],
+["🎬","fun","Joker télécommande","Tu choisis le film ET la série. Zéro commentaire, zéro négociation."],
+["💌","sweet","Toutes les raisons de t’aimer","Je t’explique toutes les raisons pour lesquelles je t’aime, à l’infini et pour toujours."],
+["🍫","gift","Chocolat chaud d’exception","Maison, guimauves, chantilly, plaid."],
+["😈","hot","Un moment intime","Un moment intime avec mon bâton."],
+["💋","hot","Le baiser chronométré","Un baiser de 120 secondes minimum. Chrono en main, jury impartial, mauvaise foi interdite."],
+["🌙","sweet","Sortie mystère","Mets une jolie tenue, je m’occupe du reste. Destination : surprise."],
+["💨","fun","Zéro pet sur toi","Je n’ai pas le droit de te péter dessus pendant 1 semaine."],
+["👑","fun","Reine pour 24 h","Tu as toujours raison pendant 24 heures. Même quand tu as tort. Surtout quand tu as tort."],
+["🕯️","sweet","Dîner aux chandelles","Le menu de ton choix, cuisiné par moi. Prévois de l’appétit et de l’indulgence (ne pas prendre en compte mon curry)."],
+["😏","hot","Effeuillage amateur","Show privé, chorégraphie improvisée, résultat garanti… puis peut-être autre chose."],
+["🎤","gift","Chanson originale","Je chante une chanson faite par mes soins pour toi."],
+["🍣","gift","Resto au choix","Tu choisis, je réserve, j’invite. Seul interdit : dire « je n’ai pas faim »."],
+["📵","sweet","6 h sans téléphone","Câlins obligatoires, notifications interdites."],
+["📱","fun","Shooting TikTok","Un shooting TikTok à ton goût."],
+["🔥","hot","Carte blanche","Ce soir, tu décides de tout. Moi, j’exécute. Sans discuter."],
+["🎁","gift","Cadeau surprise","Viens me réclamer ton petit cadeau. Il est emballé et il va te plaire."],
+["🎭","fun","Mon imitation de toi","Deux minutes de show. Tu as le droit de me corriger sur les gestes."],
+["🛁","sweet","Spa à la maison","Bain moussant, bougies, musique douce, et moi en majordome."],
+["⏰","fun","Réveil sur mesure","Je me réveille à l’heure que tu veux pour te préparer ce que tu veux."],
+["🙋","fun","Trois « oui » gratuits","Trois demandes, trois « oui » sans poser de question. Utilise-les bien."],
+["🌶️","hot","Soirée coquine","Pyjama optionnel, téléphones éteints, programme laissé à ton imagination."],
+["🥂","sweet","Notre Noël à nous","À la date que tu veux, on se fait notre Noël à nous : bulles, plaid et toi dans mes bras."],
+["🎅","gift","Le grand cadeau","Une escapade rien que pour nous deux. Destination secrète, valise à préparer. Tu n’as pas de date à choisir : tu verras bien."]
+];
+var LAB={sweet:["Tout doux","--tag-sweet"],fun:["Rigolo","--tag-fun"],hot:["Un peu hot","--tag-hot"],gift:["Cadeau","--tag-gift"]};
+var SZ={2:"w",4:"t",7:"b",10:"w",12:"t",18:"w",25:"b"};
+var KEY="avent-malice-2026",seen={};
+try{seen=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var test=location.hash==="#test",now=new Date();
+function ok(n){return test||new Date(2026,11,n)<=now}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}}
+var $=function(s){return document.querySelector(s)},g=$("#grid");
+function paint(b,n){
+ var o=!!seen[n];
+ b.className="d "+(SZ[n]||"")+(o?" open":"")+(!ok(n)?" lock":"")+(now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===n?" today":"");
+ b.innerHTML='<span class="num">'+n+'</span><span class="ic">'+(o?T[n-1][0]:(ok(n)?"🎁":"🔒"))+'</span>';
+ b.setAttribute("aria-label","Case "+n+(o?", ouverte":ok(n)?"":", pas encore disponible"));
+}
+function count(){$("#count").textContent=Object.keys(seen).length+" / 25 tickets découverts"}
+for(var n=1;n<=25;n++){var b=document.createElement("button");b.dataset.n=n;paint(b,n);g.appendChild(b)}
+count();
+g.addEventListener("click",function(e){
+ var b=e.target.closest(".d");if(!b)return;var n=+b.dataset.n;
+ if(!ok(n)){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast("Patience Malice… cette case s’ouvre le "+n+" décembre 😏");return}
+ var first=!seen[n];seen[n]=1;save();paint(b,n);count();show(n);if(first)fx();
+});
+function show(n){
+ var t=T[n-1],l=LAB[t[1]];
+ $("#tk").innerHTML='<p class="no">Ticket n° '+n+' sur 25</p><div class="emo">'+t[0]+'</div><h2>'+t[2]+'</h2><div class="cut"></div><p class="txt">'+t[3]+'</p><button type="button" id="cl">Merci mon cœur ❤️</button>';
+ $("#ov").classList.add("on");$("#cl").focus();$("#cl").onclick=close;
+}
+function close(){$("#ov").classList.remove("on")}
+$("#ov").addEventListener("click",function(e){if(e.target.id==="ov")close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+var tm;function toast(s){var t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("on")},2600)}
+function fx(){
+ var E=["❤️","✨","🎁","❄️","💋"];
+ for(var i=0;i<26;i++){var s=document.createElement("span");s.className="fx";s.textContent=E[i%5];s.style.left=Math.random()*100+"vw";s.style.fontSize=14+Math.random()*16+"px";s.style.animationDuration=1.8+Math.random()*1.6+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3800,s)}
+}
+for(var i=0;i<22;i++){var f=document.createElement("span");f.className="snow";f.textContent="•";f.style.left=Math.random()*100+"vw";f.style.fontSize=6+Math.random()*10+"px";f.style.animationDuration=9+Math.random()*10+"s";f.style.animationDelay=-Math.random()*15+"s";document.body.appendChild(f)}
+</script>
+</body>
+</html>
